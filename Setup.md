@@ -18,7 +18,7 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 
-##Run setup to expand filesystem and change sound to HDMI.
+##Run setup
 
 `sudo raspi-config`
 
@@ -73,7 +73,22 @@ sudo dpkg -i node_latest_armhf.deb
 
 `sudo apt-get install mplayer`
 
-#Remove Unneeded Software and Services
+##Configure HDMI Audio
+
+`sudo vim.tiny /boot/config.txt`
+
+```
+...
+# uncomment if you get no picture on HDMI for a default "safe" mode
+hdmi_safe=1
+...
+# uncomment to force a HDMI mode rather than DVI. This can make audio work in
+# DMT (computer monitor) modes
+hdmi_drive=2
+...
+```
+
+##Remove Unneeded Software
 
 ```
 sudo apt-get remove --purge wolfram-engine triggerhappy cron anacron logrotate dbus dphys-swapfile xserver-common lightdm fake-hwclock
@@ -81,13 +96,13 @@ sudo insserv -r x11-common
 sudo apt-get autoremove --purge
 ```
 
-#Replace Logger
+##Replace Logger
 ```
 sudo apt-get install busybox-syslogd
 dpkg --purge rsyslog
 ```
 
-#Replace paths
+##Replace paths
 
 ```
 sudo rm -rf /var/lib/dhcp/ /var/run /var/spool /var/lock
@@ -97,7 +112,7 @@ sudo ln -s /tmp /var/spool
 sudo ln -s /tmp /var/lock
 ```
 
-#Disable swap and filesystem checks and make readonly
+##Disable swap and filesystem checks and make readonly
 `sudo vim.tiny /boot/cmdline.txt`
 
 `dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait fastboot noswap ro`
@@ -105,6 +120,17 @@ sudo ln -s /tmp /var/lock
 ##Edit fstab
 
 `sudo vim.tiny /etc/fstab`
+
+```
+proc              /proc           proc    defaults     0       0
+/dev/mmcblk0p1    /boot           vfat    defaults,ro  0       2
+/dev/mmcblk0p2    /               ext4    defaults,ro  0       1
+tmpfs             /tmp            tmpfs   defaults     0       0
+```
+
+#Enable/Disable Read/Write
+`sudo mount -o remount,rw /`
+`sudo mount -o remount,ro /`
 
 ##Clone repository
 
@@ -117,22 +143,6 @@ cd /home/pi/NightSymphony/Node
 npm install
 ```
 
-##Configure HDMI Audio
-
-`sudo vim.tiny /boot/config.txt`
-
-```
-...
-# uncomment to force a HDMI mode rather than DVI. This can make audio work in
-# DMT (computer monitor) modes
-hdmi_drive=2
-...
-```
-
 ##Run Script
 
 `node nightsymphony.js`
-
-##Make Raspbian Read Only
-
-https://github.com/tvdzwan/hyperion/wiki/Make-Raspbian-Read-Only
