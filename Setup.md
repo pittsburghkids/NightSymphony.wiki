@@ -61,9 +61,10 @@ UseDNS no
 
 `git clone https://github.com/pittsburghkids/NightSymphony.git`
 
-##Install NPM
+##Install NPM and Update
 
 `sudo apt-get install npm`
+`npm install -g npm`
 
 ##Install Modules
 
