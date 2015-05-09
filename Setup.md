@@ -75,6 +75,18 @@ cd /home/pi/NightSymphony/Node
 npm install
 ```
 
+##Configure HDMI Audio
+
+`sudo vim.tiny /boot/config.txt`
+
+```
+...
+# uncomment to force a HDMI mode rather than DVI. This can make audio work in
+# DMT (computer monitor) modes
+hdmi_drive=2
+...
+```
+
 ##Run Script
 
 `node nightsymphony.js`
