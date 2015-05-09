@@ -87,6 +87,10 @@ hdmi_drive=2
 ...
 ```
 
+##Install Mplayer
+
+`#sudo apt-get install mplayer`
+
 ##Run Script
 
 `node nightsymphony.js`
