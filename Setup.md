@@ -63,8 +63,10 @@ UseDNS no
 
 ##Install NPM and Update
 
-`sudo apt-get install npm`
-`npm install -g npm`
+```
+wget http://node-arm.herokuapp.com/node_latest_armhf.deb 
+sudo dpkg -i node_latest_armhf.deb
+```
 
 ##Install Modules
 
@@ -72,3 +74,7 @@ UseDNS no
 cd /home/pi/NightSymphony/Node
 npm install
 ```
+
+##Run Script
+
+`node nightsymphony.js`
