@@ -128,7 +128,7 @@ proc              /proc           proc    defaults     0       0
 tmpfs             /tmp            tmpfs   defaults     0       0
 ```
 
-#Enable/Disable Read/Write
+##Enable/Disable Read/Write
 `sudo mount -o remount,rw /`
 `sudo mount -o remount,ro /`
 
