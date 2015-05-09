@@ -94,3 +94,7 @@ hdmi_drive=2
 ##Run Script
 
 `node nightsymphony.js`
+
+##Make Raspbian Read Only
+
+https://github.com/tvdzwan/hyperion/wiki/Make-Raspbian-Read-Only
