@@ -73,8 +73,11 @@ options snd-usb-audio index=0
 ```
 
 ##Install Python dependencies
+
+```
 sudo apt-get install python-pip
 sudo pip install pyfirmata
+```
 
 ##Remove Unneeded Software
 
