@@ -88,6 +88,9 @@ hdmi_drive=2
 ...
 ```
 
+##USB audio 
+##Install libasound2-dev
+
 ##Remove Unneeded Software
 
 ```
