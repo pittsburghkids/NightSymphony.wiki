@@ -62,41 +62,28 @@ iface default inet dhcp
 UseDNS no
 ```
 
-##Install NPM and Update
-
-```
-wget http://node-arm.herokuapp.com/node_latest_armhf.deb 
-sudo dpkg -i node_latest_armhf.deb
-```
-
-##Install Mplayer
-
-`sudo apt-get install mplayer`
-
-##Configure HDMI Audio
-
-`sudo vim.tiny /boot/config.txt`
-
-```
-...
-# uncomment if you get no picture on HDMI for a default "safe" mode
-hdmi_safe=1
-...
-# uncomment to force a HDMI mode rather than DVI. This can make audio work in
-# DMT (computer monitor) modes
-hdmi_drive=2
-...
-```
-
 ##USB audio 
-##Install libasound2-dev
+
+`sudo vim.tiny /etc/modprobe.d/alsa-base.conf`
+
+```
+...
+options snd-usb-audio index=0
+...
+```
+
+##Install Python dependencies
+sudo apt-get install python-pip
+sudo pip install pyfirmata
 
 ##Remove Unneeded Software
 
 ```
-sudo apt-get remove --purge wolfram-engine triggerhappy cron anacron logrotate dbus dphys-swapfile xserver-common lightdm fake-hwclock
+sudo apt-get remove --purge wolfram-engine triggerhappy cron anacron logrotate dbus dphys-swapfile xserver-common lightdm fake-hwclock pulseaudio
 sudo insserv -r x11-common
+sudo insserv -r alsa-utils
 sudo apt-get autoremove --purge
+
 ```
 
 ##Replace Logger
