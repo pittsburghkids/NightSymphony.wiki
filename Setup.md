@@ -88,10 +88,9 @@ tmpfs             /tmp            tmpfs   defaults     0       0
 ##Install Modules
 
 ```
-cd /home/pi/NightSymphony/Node
-npm install
+cd /home/pi/NightSymphony/Python
 ```
 
 ##Run Script
 
-`node nightsymphony.js`
+`python py`
