@@ -46,5 +46,7 @@ sudo pip install pyfirmata
 
 ##Run Script
 
-`cd /home/pi/NightSymphony/Python`
-`python nightsymphony.py`
+```
+cd /home/pi/NightSymphony/Python
+python nightsymphony.py
+```
