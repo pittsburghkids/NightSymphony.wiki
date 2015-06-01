@@ -61,3 +61,7 @@ python nightsymphony.py
 cd /home/pi/NightSymphony/Python && python nightsymphony.py &
 exit 0
 ```
+
+##Make Read-only
+
+http://k3a.me/how-to-make-raspberrypi-truly-read-only-reliable-and-trouble-free/
