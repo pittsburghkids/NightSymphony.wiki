@@ -50,3 +50,14 @@ sudo pip install pyfirmata
 cd /home/pi/NightSymphony/Python
 python nightsymphony.py
 ```
+
+##Auto Run
+
+`sudo vim.tiny /etc/rc.local`
+
+```
+...
+# Run Script
+cd /home/pi/NightSymphony/Python && python nightsymphony.py &
+exit 0
+```
