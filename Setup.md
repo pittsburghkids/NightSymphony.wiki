@@ -66,5 +66,6 @@ exit 0
 
 http://k3a.me/how-to-make-raspberrypi-truly-read-only-reliable-and-trouble-free/
 
-in case that website's gone or changed:
+In case that website's gone or changed:
+https://github.com/pittsburghkids/NightSymphony/wiki/Make-RasPi-read-only
 
