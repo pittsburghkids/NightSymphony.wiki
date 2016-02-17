@@ -1,5 +1,5 @@
 this is from:
-
+http://k3a.me/how-to-make-raspberrypi-truly-read-only-reliable-and-trouble-free/
 
 4.2 Remove unnecessary services and files
 
