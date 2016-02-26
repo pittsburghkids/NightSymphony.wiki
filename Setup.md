@@ -2,12 +2,14 @@
 
 ##Make the image
 
-find drive with diskutil list
+find drive with `diskutil list`
 
-in this case, it's /dev/disk2:
+in this case, it's `/dev/disk2`:
 
 `sudo dd bs=1m if=/Users/scott/Downloads/2015-02-16-raspbian-wheezy.img of=/dev/rdisk2`
 
+
+also, you've got to unmount the drive with Disk Utility
 ##Apply Updates
 
 ```
