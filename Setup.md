@@ -56,6 +56,15 @@ sudo pip install pyfirmata
 cd /home/pi/NightSymphony/Python
 python nightsymphony.py
 ```
+##Auto Mount Thumb Drive for Logging
+`/etc/fstab` should read
+```
+proc            /proc           proc    defaults               0       0
+/dev/mmcblk0p1  /boot           vfat    defaults,ro            0       2
+/dev/mmcblk0p2  /               ext4    defaults,ro            0       1
+/dev/sda1       /mnt/logs       vfat    defaults,uid=pi,gid=pi 0       2
+# a swapfile is not a swap partition, so no using swapon|off from here on, use  dphys-swapfile swap[on|off]  for that
+```
 
 ##Auto Run
 
@@ -63,8 +72,22 @@ python nightsymphony.py
 
 ```
 ...
-# Run Script
-cd /home/pi/NightSymphony/Python && python nightsymphony.py &
+# Check if thumb drive got mounted 
+# mounting should have been done by etc/fstab
+if grep -qs '/mnt/logs' /proc/mounts;
+then
+  # Run symphony script with logging
+  filename=$(ls /mnt/logs -l | wc -l)
+  echo "Thumb drive found. logging to $filename-log.txt"
+  cd /home/pi/NightSymphony/Python
+  python -u nightsymphony.py /mnt/logs/$filename-log.txt 2> /mnt/logs/$filename-err.txt &
+
+else
+  echo "Thumb drive not found. No logs will be saved."
+  # Run Night Symphony Script
+  cd /home/pi/NightSymphony/Python && python nightsymphony.py & 
+fi
+
 exit 0
 ```
 
