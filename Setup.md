@@ -5,6 +5,7 @@
 find drive with diskutil list
 
 in this case, it's /dev/disk2:
+
 `sudo dd bs=1m if=/Users/scott/Downloads/2015-02-16-raspbian-wheezy.img of=/dev/rdisk2`
 
 ##Apply Updates
