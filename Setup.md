@@ -98,3 +98,6 @@ http://k3a.me/how-to-make-raspberrypi-truly-read-only-reliable-and-trouble-free/
 In case that website's gone or changed:
 https://github.com/pittsburghkids/NightSymphony/wiki/Make-RasPi-read-only
 
+
+##Mac dependencies
+to get script to work on mac, in addition to above, you need to install macports ( https://www.macports.org/install.php ) so that you can install usbutils ('sudo port install usbutils') so that you and the python script can use 'lsusb'
