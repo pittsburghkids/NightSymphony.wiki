@@ -80,12 +80,13 @@ then
   filename=$(ls /mnt/logs -l | wc -l)
   echo "Thumb drive found. logging to $filename-log.txt"
   cd /home/pi/NightSymphony/Python
-  python -u nightsymphony.py /mnt/logs/$filename-log.txt 2> /mnt/logs/$filename-err.txt &
+  sudo python -u nightsymphony.py /mnt/logs/$filename-log.txt 2> /mnt/logs/$filename-err.txt &
 
 else
   echo "Thumb drive not found. No logs will be saved."
   # Run Night Symphony Script
-  cd /home/pi/NightSymphony/Python && python nightsymphony.py & 
+  cd /home/pi/NightSymphony/Python 
+  sudo python nightsymphony.py & 
 fi
 
 exit 0
