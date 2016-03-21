@@ -71,8 +71,27 @@ proc            /proc           proc    defaults               0       0
 `sudo vim.tiny /etc/rc.local`
 
 ```
-...
-# Check if thumb drive got mounted 
+#!/bin/sh -e
+#
+# rc.local
+#
+# This script is executed at the end of each multiuser runlevel.
+# Make sure that the script will "exit 0" on success or any other
+# value on error.
+#
+# In order to enable or disable this script just change the execution
+# bits.
+#
+# By default this script does nothing.
+
+# Print the IP address
+_IP=$(hostname -I) || true
+if [ "$_IP" ];
+then
+  printf "My IP address is %s\n" "$_IP"
+fi
+
+# Check if thumb drive got mounted
 # mounting should have been done by etc/fstab
 if grep -qs '/mnt/logs' /proc/mounts;
 then
@@ -80,16 +99,25 @@ then
   filename=$(ls /mnt/logs -l | wc -l)
   echo "Thumb drive found. logging to $filename-log.txt"
   cd /home/pi/NightSymphony/Python
-  sudo python -u nightsymphony.py /mnt/logs/$filename-log.txt 2> /mnt/logs/$filename-err.txt &
+  # run script in infinite loop
+  # so script can exit to reset USB
+  while true
+  do
+    python -u nightsymphony.py /mnt/logs/$filename-log.txt 2> /mnt/logs/$filename-err.txt
+  done
 
 else
   echo "Thumb drive not found. No logs will be saved."
-  # Run Night Symphony Script
-  cd /home/pi/NightSymphony/Python 
-  sudo python nightsymphony.py & 
+  # Run symphony script without logging
+  cd /home/pi/NightSymphony/Python
+  while true
+  do
+    python nightsymphony.py
+  done
 fi
 
 exit 0
+
 ```
 
 ##Make Read-only
