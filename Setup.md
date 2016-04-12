@@ -90,7 +90,7 @@ if [ "$_IP" ];
 then
   printf "My IP address is %s\n" "$_IP"
 else
-  printf "No network connection."
+  printf "No network connection.\n"
 fi
 
 # Check if thumb drive got mounted
