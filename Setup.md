@@ -10,6 +10,7 @@ in this case, it's `/dev/disk2`:
 
 
 also, you've got to unmount the drive with Disk Utility
+
 ##Apply Updates
 
 ```
