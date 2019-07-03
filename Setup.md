@@ -45,6 +45,7 @@ hdmi_drive=2
 ```
 sudo apt-get install python-pip
 sudo pip install pyfirmata
+
 ```
 
 ##Clone repository
