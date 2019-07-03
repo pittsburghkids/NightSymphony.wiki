@@ -18,7 +18,7 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 
-##Update Firmware
+##Update Firmware - dont do this
 
 ```
 sudo apt-get install rpi-update
@@ -58,7 +58,7 @@ sudo pip install pyfirmata
 cd /home/pi/NightSymphony/Python
 python nightsymphony.py
 ```
-##Auto Mount Thumb Drive for Logging
+##Auto Mount Thumb Drive for Logging - don't do this
 `/etc/fstab` should read
 ```
 proc            /proc           proc    defaults               0       0
@@ -97,21 +97,21 @@ fi
 
 # Check if thumb drive got mounted
 # mounting should have been done by etc/fstab
-if grep -qs '/mnt/logs' /proc/mounts;
-then
-  # Run symphony script with logging
-  filename=$(ls /mnt/logs -l | wc -l)
-  echo "Thumb drive found. logging to $filename-log.txt"
-  cd /home/pi/NightSymphony/Python
-  # run script in infinite loop
-  # so script can exit to reset USB
-  while true
-  do
-    python -u nightsymphony.py /mnt/logs/$filename-log.txt 2> /mnt/logs/$filename-err.txt
-  done
+#if grep -qs '/mnt/logs' /proc/mounts;
+#then
+#  # Run symphony script with logging
+#  filename=$(ls /mnt/logs -l | wc -l)
+#  echo "Thumb drive found. logging to $filename-log.txt"
+#  cd /home/pi/NightSymphony/Python
+#  # run script in infinite loop
+#  # so script can exit to reset USB
+#  while true
+#  do
+#    python -u nightsymphony.py /mnt/logs/$filename-log.txt 2> /mnt/logs/$filename-err.txt
+#  done
 
-else
-  echo "Thumb drive not found. No logs will be saved."
+#else
+#  echo "Thumb drive not found. No logs will be saved."
   # Run symphony script without logging
   cd /home/pi/NightSymphony/Python
   while true
