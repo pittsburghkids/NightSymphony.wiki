@@ -118,7 +118,7 @@ fi
   do
     python nightsymphony.py
   done
-fi
+#fi
 
 exit 0
 
